@@ -263,11 +263,12 @@ p { margin: 0 0 1em; }
    Nicht spiegeln (Schrift). Auf breiten Schirmen beginnt das Foto erst hinter der Textspalte, damit die Ärzte
    frei neben dem Text stehen; zur Textseite blendet es weich aus. */
 @media (min-width: 1081px) {
-  .hero-bg { inset-inline-start: 30%; background-position: 50% 30%; }
+  .hero-bg { inset-inline-start: 40%; background-position: 50% 30%; }
   .hero-bg { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%); mask-image: linear-gradient(to right, transparent 0%, #000 22%); }
-  [dir="rtl"] .hero-bg { background-position: 72% 30%; }
+
   [dir="rtl"] .hero-bg { -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 22%); mask-image: linear-gradient(to left, transparent 0%, #000 22%); }
 }
+@media (min-width: 1300px) { .hero-bg { inset-inline-start: 34%; } }
 /* Unschärfe als Verlauf: kräftig zur Textseite, bei den Ärzten scharf. */
 .hero-bg::after {
   content: ""; position: absolute; inset: 0; background: inherit; filter: blur(16px);
