@@ -118,7 +118,7 @@ def PAGES(page_hero):
 
     <section class="section section-tint">
       <div class="container split">
-        <div class="photo photo-wide" data-photo="praxis-team" role="img" data-i18n-attr="aria-label:welcome.title"></div>
+        <div class="photo" data-photo="praxis-team" role="img" data-i18n-attr="aria-label:welcome.title"></div>
         <div>
           {{welcome.eyebrow|p.eyebrow}}
           {{welcome.title|h2}}
