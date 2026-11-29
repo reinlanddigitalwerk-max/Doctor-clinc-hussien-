@@ -51,13 +51,12 @@ dezenten Platzhalter. Alle Fotos sind echte Aufnahmen aus der Praxis (November 2
 | `praxis-wartebereich.jpg` | Praxis → Räume | quer |
 | `praxis-behandlungsraum.jpg` | Praxis → Räume | quer |
 | `praxis-ultraschall.jpg` | Praxis → Räume | quer |
-| `team-mohammad-hussein.jpg` | Team → Arzt | hoch |
-| `team-2.jpg`, `team-3.jpg`, `team-4.jpg` | Team → Praxisteam (Namen in `config.js`) | hoch |
+| `team-mohammad-hussein.jpg` | Team → Praxisinhaber | hoch |
+| `team-tamer-zagharna.jpg` | Team → angestellter Arzt | hoch |
 
 ## Logo
 
-- **Praxislogo:** `assets/logo-praxis.svg` – Herz aus Händen mit Familie, Kreuz, Stethoskop und EKG-Linie, in Blaugrün
-  (#1A5A5C, #3A9A8C, #7FD3B4) passend zur Praxiswand. Die ursprüngliche blaue Fassung liegt als `assets/logo-praxis-blau.svg` bei.
+- **Praxislogo:** `assets/logo-praxis.svg` – Herz aus Händen mit Familie, Kreuz, Stethoskop und EKG-Linie.
   Vektorisiert aus der Visitenkarte (die Vorlage war nur als kleines Bild im PDF enthalten). Liegt die Original-Vektordatei
   der Grafikerin/des Grafikers vor (AI, EPS, SVG oder PDF), bitte damit ersetzen.
   Abgeleitet: `favicon-32.png`, `apple-touch-icon.png`, `logo-praxis-512.png`, `logo-mono.png` (einfarbig, Wasserzeichen in Foto-Platzhaltern).
@@ -72,7 +71,7 @@ Alle Texte liegen in `js/lang/de.js`, `en.js`, `ar.js`, `uk.js`, `ro.js` – gle
 Deutsch steht zusätzlich direkt im HTML (für Suchmaschinen und ohne JavaScript).
 Eine andere Sprache direkt aufrufen: `?lang=ar`, `?lang=uk`, `?lang=ro`, `?lang=en`.
 
-Farben: gewählt ist Palette 7 „Praxis-Grün“ (Salbeigrün der Empfangswand, #2F5F48 für Text und Knöpfe, #6E9A7C/#8CC3A0 als Schmuck) – alle Werte im `:root`-Block am Anfang von `css/styles.css`. Die frühere blaue Palette 6 „Logo-Farben“ bleibt als `?palette=6` erhalten. Helle Grüntöne nur als Schmuck, als Text die dunkleren Stufen `--sky-text` und `--teal-text` (Kontrast ≥ 4,5:1).
+Farben: gewählt ist Palette 7 „Praxis-Grün“ (Salbeigrün der Empfangswand, #2F5F48 für Text und Knöpfe, #6E9A7C/#8CC3A0 als Schmuck) – alle Werte im `:root`-Block am Anfang von `css/styles.css`. Die frühere blaue Palette 6 „Logo-Farben“ bleibt als `?palette=6` erhalten; das Logo bleibt blau. Helle Grüntöne nur als Schmuck, als Text die dunkleren Stufen `--sky-text` und `--teal-text` (Kontrast ≥ 4,5:1).
 Die anderen Paletten bleiben zum Vergleichen erhalten: `?palette=1` … `?palette=5` an eine Adresse anhängen (5 = frühere Wahl „Ozeanblau & Sand“)
 (z. B. `index.html?palette=1`) – unten links erscheint dann eine Leiste zum Umschalten.
 
@@ -87,7 +86,7 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "medical clinic" --design
 
 Umgesetzt sind u. a.: sichtbarer Fokusrahmen in Praxisblau, Fokus nie unter dem festen Kopf, Tipp-Feedback,
 sanftes Einblenden beim Scrollen (aus bei „Bewegung reduzieren“), Kontrast mind. 4,5 : 1.
-Farben und Schriften bleiben bewusst bei Palette 6 und den selbst gehosteten Schriften (keine Google Fonts, DSGVO).
+Farben und Schriften bleiben bewusst bei Palette 7 und den selbst gehosteten Schriften (keine Google Fonts, DSGVO).
 
 ## Werkzeuge
 

@@ -93,7 +93,8 @@ def jsonld():
         "isAcceptingNewPatients": True,
         "availableLanguage": ["German", "Arabic", "Ukrainian", "Romanian", "English", "Turkish", "Russian"],
         "areaServed": "Hilden",
-        "employee": {"@type": "Person", "name": P["doctor"], "jobTitle": "Hausarzt · Internistische Diagnostik"},
+        "employee": [{"@type": "Person", "name": P["doctor"], "jobTitle": "Hausarzt · Internistische Diagnostik"},
+                     {"@type": "Person", "name": "Tamer Zagharna", "jobTitle": "Angestellter Arzt"}],
     }
     if P.get("bookingUrl"):
         data["potentialAction"] = {"@type": "ReserveAction", "name": "Termin buchen", "target": P["bookingUrl"]}

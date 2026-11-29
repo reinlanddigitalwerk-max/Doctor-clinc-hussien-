@@ -75,7 +75,8 @@
     globe: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-9-9h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
     alert: '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17h.01"/>',
-    chevron: '<path d="m6 9 6 6 6-6"/>'
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'
   };
   // Praxislogo (Herz aus Händen, Familie, Stethoskop) – vektorisiert aus der Visitenkarte.
   function logo(size, shine) {
@@ -493,18 +494,21 @@
       grid.innerHTML = "";
       P.team.forEach(function (m) {
         if (m.role === "doctor") return; // Arzt hat einen eigenen Abschnitt
-        var photo = el("div", { class: "photo photo-portrait", "data-photo": m.photo }, [
-          el("span", { class: "photo-initials", text: initials(m.name) })
-        ]);
+        // Ohne Foto: schlichte Karte mit Symbol; ohne Namen steht die Aufgabe als Überschrift.
+        var photo = m.photo
+          ? el("div", { class: "photo photo-portrait", "data-photo": m.photo }, [el("span", { class: "photo-initials", text: initials(m.name) })])
+          : null;
         var langs = (m.langs || []).length
           ? el("p", { class: "team-langs", dir: "ltr", text: m.langs.map(function (c) { return c.toUpperCase(); }).join(" · ") })
           : null;
-        grid.appendChild(el("article", { class: "team-card" }, [
+        var card = el("article", { class: "team-card" + (photo ? "" : " team-card-plain") }, [
           photo,
-          el("h3", { text: m.name || t("team.namePending") }),
-          el("p", { class: "team-role", text: t("role." + m.role) }),
+          el("h3", m.name ? { text: m.name } : { i18n: "role." + m.role }),
+          m.name ? el("p", { class: "team-role", text: t("role." + m.role) }) : null,
           langs
-        ]));
+        ]);
+        if (!photo) card.insertAdjacentHTML("afterbegin", '<span class="team-icon">' + icon("user", 26) + "</span>");
+        grid.appendChild(card);
       });
       loadPhotos(grid);
     });

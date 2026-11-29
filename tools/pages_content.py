@@ -405,6 +405,17 @@ def PAGES(page_hero):
       </div>
     </section>
 
+    <section class="section u-pt-0">
+      <div class="container doctor-feature doctor-feature-second">
+        <div class="photo photo-portrait" data-photo="team-tamer-zagharna" data-alt="Tamer Zagharna"><span class="photo-initials">TZ</span></div>
+        <div>
+          {{doctor2.eyebrow|p.eyebrow}}
+          {{doctor2.name|h2}}
+          <p class="role" data-i18n="role.employedDoctor">x</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-tint">
       <div class="container">
         <header class="section-head">

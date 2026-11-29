@@ -72,9 +72,11 @@ window.PRAXIS = {
   // role: doctor | lead | mfa | trainee
   team: [
     { name: "Wahbeh Mohammad Hussein", role: "doctor", photo: "team-mohammad-hussein", langs: ["de", "ar", "uk", "ro", "en"] },
-    { name: "", role: "lead", photo: "team-2", langs: [] },     // TODO: Name eintragen
-    { name: "", role: "mfa", photo: "team-3", langs: [] },      // TODO
-    { name: "", role: "mfa", photo: "team-4", langs: [] }       // TODO
+    // Praxisteam ohne Fotos: Karten zeigen die Aufgabe; echte Namen hier eintragen (keine erfundenen Namen).
+    { name: "", role: "lead", langs: [] },
+    { name: "", role: "mfa", langs: [] },
+    { name: "", role: "mfa", langs: [] },
+    { name: "", role: "trainee", langs: [] }
   ],
 
   // KI-erzeugte Fotos (Dateinamen ohne .jpg). Sie bekommen sichtbar den Hinweis „KI-generiertes Symbolbild“
