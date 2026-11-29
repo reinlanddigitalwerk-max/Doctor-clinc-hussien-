@@ -39,18 +39,18 @@ Außerdem: `impressum.html` und `datenschutz.html` – gelb markierte Platzhalte
 ## Fotos
 
 Fotos als `.jpg` in `assets/photos/` ablegen – sie erscheinen automatisch, bis dahin zeigt die Seite einen
-dezenten Platzhalter. Empfohlen: Querformat 1600 × 1000 px, Porträts 800 × 1000 px, je unter 300 KB.
+dezenten Platzhalter. Alle Fotos sind echte Aufnahmen aus der Praxis (November 2026, ohne Kamera-/Ortsdaten gespeichert). Empfohlen: Querformat 1600 × 1000 px, Porträts 800 × 1000 px, je unter 300 KB.
 
 | Dateiname | Wo | Format |
 |---|---|---|
-| `hero-arzt.jpg` | Startseite ganz oben, Hintergrund (Unschärfe zur Textseite hin) | quer, Arzt links im Bild |
+| `hero-arzt.jpg` | Startseite ganz oben, Hintergrund (Unschärfe zur Textseite hin) | quer, Ärzte in der Bildmitte |
 | `praxis-team.jpg` | Startseite „Willkommen“ | quer |
 | `gutachten.jpg` | Gutachten-Seite oben | quer |
-| `kontakt-telefon.jpg` | Kontakt-Seite oben | quer |
+| `kontakt-telefon.jpg` | Kontakt-Seite oben (Hauseingang Nr. 1) | quer |
 | `praxis-empfang.jpg` | Praxis → Räume | quer |
 | `praxis-wartebereich.jpg` | Praxis → Räume | quer |
 | `praxis-behandlungsraum.jpg` | Praxis → Räume | quer |
-| `praxis-labor.jpg` | Praxis → Räume | quer |
+| `praxis-ultraschall.jpg` | Praxis → Räume | quer |
 | `team-mohammad-hussein.jpg` | Team → Arzt | hoch |
 | `team-2.jpg`, `team-3.jpg`, `team-4.jpg` | Team → Praxisteam (Namen in `config.js`) | hoch |
 

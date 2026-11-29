@@ -25,19 +25,19 @@
 
   var lang = "de";
 
-  // Farbpaletten-Vorschau: ?palette=1 … 5 (6 = gewählte Palette „Logo-Farben“, 5 = frühere Wahl „Ozeanblau & Sand“). Bleibt beim Navigieren erhalten.
+  // Farbpaletten-Vorschau: ?palette=1 … 6 (7 = gewählte Palette „Praxis-Grün“, 6 = blaue Logo-Farben, 5 = „Ozeanblau & Sand“). Bleibt beim Navigieren erhalten.
   // Mit PRAXIS.previewPalettes = true ist die Leiste immer sichtbar und die Wahl wird gespeichert.
   var palette = (function () {
     var p = new URLSearchParams(location.search).get("palette");
-    if (/^[1-6]$/.test(p || "")) return p;
+    if (/^[1-7]$/.test(p || "")) return p;
     if (!P.previewPalettes) return null;
     try { p = localStorage.getItem("praxis-palette"); } catch (e) { p = null; }
-    return /^[1-6]$/.test(p || "") ? p : "6";
+    return /^[1-7]$/.test(p || "") ? p : "7";
   })();
   function applyPalette(p) {
     palette = p;
     if (P.previewPalettes) { try { localStorage.setItem("praxis-palette", p); } catch (e) { /* ignore */ } }
-    if (p && p !== "6") document.documentElement.setAttribute("data-palette", p);
+    if (p && p !== "7") document.documentElement.setAttribute("data-palette", p);
     else document.documentElement.removeAttribute("data-palette");
     each(".palette-switch button", function (b) { b.setAttribute("aria-pressed", String(b.value === p)); });
   }
@@ -263,7 +263,7 @@
     a.href = url.pathname + url.search + url.hash;
   }
 
-  var PALETTE_COLORS = ["#1A6FB5", "#0B4F8A", "#0E7490", "#4F5BD5", "#2563A8", "#124A87"];
+  var PALETTE_COLORS = ["#1A6FB5", "#0B4F8A", "#0E7490", "#4F5BD5", "#2563A8", "#124A87", "#2F5F48"];
   function renderPaletteSwitch() {
     if (!palette) return;
     var bar = el("div", { class: "palette-switch", role: "group", "aria-label": "Farbpalette" });

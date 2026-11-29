@@ -11,7 +11,7 @@ Seiten werden aus `tools/pages_content.py` erzeugt (`python3 tools/build_pages.p
    mit Schlüssel dazu, gehört er auf einen Server, nie ins Frontend.
 2. Keine Nutzereingaben oder URL-Parameter ungeprüft ins HTML: Texte mit `textContent` (Helfer `el()`),
    `innerHTML`/`outerHTML` nur mit eigenen Texten aus `js/lang` und `js/config.js`. URL-Parameter nur gegen
-   feste Listen (`lang` ∈ LANGS, `palette` 1–6).
+   feste Listen (`lang` ∈ LANGS, `palette` 1–7).
 3. Content-Security-Policy (in `tools/build_pages.py`, Konstante `CSP`) nicht lockern: keine Inline-Skripte,
    keine `style="…"`-Attribute (stattdessen Klassen), neue externe Dienste nur gezielt freigeben und im
    Datenschutz eintragen. Nach jeder Änderung alle Seiten auf CSP-Verstöße prüfen.

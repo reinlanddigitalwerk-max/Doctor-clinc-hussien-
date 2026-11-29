@@ -122,7 +122,7 @@ SKELETON = """<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title_full}</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="{description}">
-  <meta name="theme-color" content="#124A87">{robots}
+  <meta name="theme-color" content="#2F5F48">{robots}
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hausarztpraxis Hilden Nord">

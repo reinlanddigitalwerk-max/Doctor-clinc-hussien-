@@ -79,7 +79,7 @@ window.PRAXIS = {
 
   // KI-erzeugte Fotos (Dateinamen ohne .jpg). Sie bekommen sichtbar den Hinweis „KI-generiertes Symbolbild“
   // (EU-KI-Verordnung Art. 50, Irreführungsverbot nach HWG/Berufsordnung). Echte Fotos hier nicht eintragen.
-  aiPhotos: ["hero-arzt", "praxis-team", "praxis-empfang", "kontakt-telefon"],
+  aiPhotos: [],
 
   // Stellenangebote. Leeres Array = Seite zeigt „Initiativbewerbung“.
   jobs: ["mfa", "trainee"]

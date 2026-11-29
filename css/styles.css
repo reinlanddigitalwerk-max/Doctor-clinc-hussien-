@@ -22,27 +22,31 @@
 @font-face { font-family: "Source Sans 3 Fallback"; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 93%; ascent-override: 110%; descent-override: 43%; line-gap-override: 0%; }
 
 :root {
-  /* Palette 6 „Logo-Farben“ (ui-ux-pro-max: Medical Clinic – Blau/Türkis, kühler heller Grund, Grün nur für Status).
-     Aus dem Logo: Navy #124A87 (Hände, Ring), Himmelblau #2A93C6 (Familie, Kreuz), Türkis #4FD1C9 (EKG).
-     Himmelblau und Türkis in Logo-Stärke nur als Schmuck (Linien, Symbole, Fokusring ≥ 3:1);
-     als Text die dunkleren Stufen --sky-text (5:1) und --teal-text. Navy auf Weiß: 8,9:1. */
-  --ink: #13243A;
-  --ink-soft: #4D5B6C;
-  --primary: #124A87;
-  --primary-dark: #0C3766;
-  --primary-soft: #E5F0F8;
-  --primary-softer: #CFE3F2;
-  --sky: #2A93C6;
-  --sky-text: #1B6F9E;
-  --teal: #4FD1C9;
-  --teal-text: #0B6F69;
-  --teal-soft: #E0F6F4;
-  --on-dark: #A8D4EE;
-  --footer: #0A1E33;
-  --accent: #4FD1C9;
-  --accent-hover: #74DDD6;
-  --sand: #EEF6F9;
-  --line: #D9E5EC;
+  /* Palette 7 „Praxis-Grün“ (Standard): Salbeigrün der Empfangswand aus dem Startfoto (#7E9A84).
+     Das Wandgrün in Fotostärke nur als Schmuck (--sky, --teal, Linien, Symbole); als Text und Knöpfe die
+     dunklen Stufen: --primary auf Weiß 7,4:1, --sky-text 6,2:1, --teal-text 6,4:1. */
+  --ink: #16291F;
+  --ink-soft: #4C5D53;
+  --primary: #2F5F48;
+  --primary-dark: #23483A;
+  --primary-soft: #E6F0E9;
+  --primary-softer: #CFE2D5;
+  --sky: #6E9A7C;
+  --sky-text: #3A6B50;
+  --teal: #8CC3A0;
+  --teal-text: #2B6A4A;
+  --teal-soft: #E3F1E7;
+  --on-dark: #B7D9C2;
+  --footer: #13261C;
+  --accent: #8CC3A0;
+  --accent-hover: #A5D2B5;
+  --sand: #F1F6F2;
+  --line: #DCE7DF;
+  /* dieselben Farben als RGB-Tripel für halbtransparente Flächen */
+  --primary-rgb: 47, 95, 72;
+  --sky-rgb: 110, 154, 124;
+  --teal-rgb: 140, 195, 160;
+  --footer-rgb: 19, 38, 28;
   --white: #ffffff;
   --radius: 20px;
   --radius-sm: 12px;
@@ -51,8 +55,9 @@
   --container: 1160px;
 }
 
-/* Alternative Farbpaletten (Vorschau: ?palette=1 … ?palette=5). Gewählt ist Palette 6 („Logo-Farben“) = :root oben;
+/* Alternative Farbpaletten (Vorschau: ?palette=1 … ?palette=5). Gewählt ist Palette 7 („Praxis-Grün“) = :root oben; 6 sind die blauen Logo-Farben,
    5 ist die frühere Wahl „Ozeanblau & Sand“. */
+:root[data-palette="6"] { --ink: #13243A; --ink-soft: #4D5B6C; --primary: #124A87; --primary-dark: #0C3766; --primary-soft: #E5F0F8; --primary-softer: #CFE3F2; --sky: #2A93C6; --sky-text: #1B6F9E; --teal: #4FD1C9; --teal-text: #0B6F69; --teal-soft: #E0F6F4; --on-dark: #A8D4EE; --footer: #0A1E33; --accent: #4FD1C9; --accent-hover: #74DDD6; --sand: #EEF6F9; --line: #D9E5EC; --primary-rgb: 18, 74, 135; --sky-rgb: 42, 147, 198; --teal-rgb: 79, 209, 201; --footer-rgb: 10, 30, 51; }
 :root[data-palette="5"] { --ink: #1F2A37; --ink-soft: #5B6573; --primary: #2563A8; --primary-dark: #1B4C82; --primary-soft: #E8EFF7; --primary-softer: #D3E1F0; --sky: #2563A8; --sky-text: #2563A8; --teal: #2563A8; --teal-text: #1B4C82; --teal-soft: #E8EFF7; --on-dark: #A9C8EA; --footer: #18212C; --accent: #C8A97E; --accent-hover: #D4B993; --sand: #F7F4EE; --line: #E6E1D8; }
 :root[data-palette="1"] { --ink: #0F2236; --ink-soft: #4A5D70; --primary: #1A6FB5; --primary-dark: #11528A; --primary-soft: #E6F0FA; --primary-softer: #D4E5F6; --on-dark: #9CC8F0; --footer: #0B1A2A; --accent: #e98a4f; --accent-hover: #f29d67; --sand: #F3F6FA; --line: #DFE6EE; }
 :root[data-palette="2"] { --ink: #0A1F33; --ink-soft: #4B5B6B; --primary: #0B4F8A; --primary-dark: #083B68; --primary-soft: #E3EEF8; --primary-softer: #CCE0F2; --on-dark: #7CC4EE; --footer: #071726; --accent: #3BA7E0; --accent-hover: #5DB8E8; --sand: #F4F7FA; --line: #DCE4EC; }
@@ -251,22 +256,29 @@ p { margin: 0 0 1em; }
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero-bg {
   position: absolute; inset: -40px; z-index: -2;
-  background: url("../assets/photos/hero-arzt.jpg") 50% 25% / cover no-repeat;
+  background: var(--sky) url("../assets/photos/hero-arzt.jpg") 50% 30% / cover no-repeat;
   animation: hero-drift 24s ease-in-out infinite alternate;
 }
-/* Im Foto steht der Arzt links. Bei Text links (LTR) gespiegelt, damit er auf der freien rechten Seite erscheint. */
-[dir="ltr"] .hero-bg { transform: scaleX(-1); }
-/* Unschärfe als Verlauf: kräftig hinter dem Text, zum Arzt hin ausgeblendet. Die Ebene liegt im (ggf. gespiegelten)
-   .hero-bg, darum zeigt der Verlauf in Element-Richtung „to left“ – auf dem Bildschirm immer zur Textseite. */
+/* Echtes Praxisfoto: die Ärzte stehen in der Bildmitte vor der grünen Wand mit dem Praxisschriftzug.
+   Nicht spiegeln (Schrift). Auf breiten Schirmen beginnt das Foto erst hinter der Textspalte, damit die Ärzte
+   frei neben dem Text stehen; zur Textseite blendet es weich aus. */
+@media (min-width: 1081px) {
+  .hero-bg { inset-inline-start: 30%; background-position: 50% 30%; }
+  .hero-bg { -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%); mask-image: linear-gradient(to right, transparent 0%, #000 22%); }
+  [dir="rtl"] .hero-bg { background-position: 72% 30%; }
+  [dir="rtl"] .hero-bg { -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 22%); mask-image: linear-gradient(to left, transparent 0%, #000 22%); }
+}
+/* Unschärfe als Verlauf: kräftig zur Textseite, bei den Ärzten scharf. */
 .hero-bg::after {
   content: ""; position: absolute; inset: 0; background: inherit; filter: blur(16px);
-  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 68%); mask-image: linear-gradient(to left, #000 0%, #000 42%, transparent 68%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 12%, transparent 34%); mask-image: linear-gradient(to right, #000 0%, #000 12%, transparent 34%);
 }
+[dir="rtl"] .hero-bg::after { -webkit-mask-image: linear-gradient(to left, #000 0%, #000 12%, transparent 34%); mask-image: linear-gradient(to left, #000 0%, #000 12%, transparent 34%); }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(100deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .82) 45%, rgba(255, 255, 255, .25) 66%, rgba(255, 255, 255, 0) 85%);
+  background: linear-gradient(100deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .86) 40%, rgba(255, 255, 255, .3) 52%, rgba(255, 255, 255, 0) 62%);
 }
-[dir="rtl"] .hero::before { background: linear-gradient(260deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .82) 45%, rgba(255, 255, 255, .25) 66%, rgba(255, 255, 255, 0) 85%); }
+[dir="rtl"] .hero::before { background: linear-gradient(260deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .86) 40%, rgba(255, 255, 255, .3) 52%, rgba(255, 255, 255, 0) 62%); }
 
 /* Lichtstreifen über dem Logo im Kopf */
 .logo-shine {
@@ -666,7 +678,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
 
   .hero-grid, .split, .doctor, .doctor-feature, .page-hero-grid, .service-block { grid-template-columns: 1fr; }
   .hero-visual { order: -1; }
-  .hero-bg::after { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); }
+  .hero-bg::after, [dir="rtl"] .hero-bg::after { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); mask-image: linear-gradient(to bottom, transparent 0%, #000 38%); }
   .hero::before, [dir="rtl"] .hero::before { background: linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .88) 30%, rgba(255, 255, 255, .92) 100%); }
   .doctor-photo, .doctor-feature .photo { max-width: 340px; }
   .cards-3, .contact-cards { grid-template-columns: repeat(2, 1fr); }
@@ -763,21 +775,21 @@ a.card { display: block; color: inherit; text-decoration: none; }
   --cold: var(--primary); --hot: #D92D20; --glass: rgba(255, 255, 255, .08); --glass-line: rgba(255, 255, 255, .16);
   position: relative; aspect-ratio: 16 / 7; min-height: 340px; overflow: hidden; border-radius: var(--radius);
   /* Edle Nachtkarte in Logo-Navy: Lichtkegel in der Mitte, feines EKG-Raster */
-  background-color: #0E2C4F;
+  background-color: var(--primary-dark);
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(42, 147, 198, .35) 0%, rgba(14, 44, 79, 0) 55%),
-    linear-gradient(rgba(168, 212, 238, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 212, 238, .07) 1px, transparent 1px),
-    linear-gradient(rgba(79, 209, 201, .05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(79, 209, 201, .05) 1px, transparent 1px),
-    linear-gradient(160deg, #123E6E 0%, #0E2C4F 45%, #081A2E 100%);
+    radial-gradient(circle at 50% 50%, rgba(var(--sky-rgb), .35) 0%, transparent 55%),
+    linear-gradient(rgba(var(--teal-rgb), .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--teal-rgb), .07) 1px, transparent 1px),
+    linear-gradient(rgba(var(--teal-rgb), .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--teal-rgb), .05) 1px, transparent 1px),
+    linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 45%, var(--footer) 100%);
   background-size: auto, 100px 100px, 100px 100px, 20px 20px, 20px 20px, auto;
-  box-shadow: 0 0 0 1px rgba(79, 209, 201, .35), 0 30px 80px rgba(10, 30, 51, .35);
+  box-shadow: 0 0 0 1px rgba(var(--teal-rgb), .35), 0 30px 80px rgba(var(--footer-rgb), .35);
 }
 /* Vignette: dunkle Ränder, Licht auf der Praxis */
 .map::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 90px rgba(10, 30, 51, .28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 0 90px rgba(var(--footer-rgb), .28);
 }
 
 /* Echte Umgebungskarte (OpenStreetMap, selbst gehostet), hell mit leichtem Blauton der Seite, damit Straßen-
@@ -792,17 +804,17 @@ a.card { display: block; color: inherit; text-decoration: none; }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 70px); mask-image: linear-gradient(to bottom, transparent 0, #000 70px);
 }
 /* Navy-Schleier über der Karte, damit sie zu Logo und Seite passt */
-.osm-layer::after { content: ""; position: absolute; inset: 0; background: rgba(42, 147, 198, .16); mix-blend-mode: multiply; pointer-events: none; }
+.osm-layer::after { content: ""; position: absolute; inset: 0; background: rgba(var(--sky-rgb), .16); mix-blend-mode: multiply; pointer-events: none; }
 /* Straßennamen auf der Karte: klar lesbar, in Straßenrichtung gedreht */
 .osm-labels { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; }
 .osm-label {
   position: absolute; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); white-space: nowrap;
   padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink);
   font-size: .8125rem; font-weight: 600; letter-spacing: .01em; line-height: 1.4;
-  box-shadow: 0 2px 8px rgba(10, 30, 51, .18), inset 0 0 0 1px rgba(18, 74, 135, .12);
+  box-shadow: 0 2px 8px rgba(var(--footer-rgb), .18), inset 0 0 0 1px rgba(var(--primary-rgb), .12);
 }
 .osm-label.is-main { background: var(--primary); color: var(--white); font-weight: 700; }
-.osm-label.is-water { background: transparent; box-shadow: none; color: #1B6F9E; font-style: italic; font-weight: 600; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+.osm-label.is-water { background: transparent; box-shadow: none; color: var(--sky-text); font-style: italic; font-weight: 600; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
 .osm-label.is-stop { display: inline-flex; align-items: center; gap: 5px; padding-inline-start: 5px; }
 .osm-label.is-stop svg { width: 16px; height: 16px; padding: 1px; border-radius: 4px; background: var(--sky); fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; }
 
@@ -816,7 +828,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
 .map-pulse { position: absolute; left: var(--pin-x, 50%); top: var(--pin-y, 50%); z-index: 2; width: 0; height: 0; pointer-events: none; }
 .map-pulse i {
   position: absolute; left: -40px; top: -16px; width: 80px; height: 32px; border-radius: 50%;
-  border: 2px solid var(--teal); box-shadow: 0 0 14px rgba(79, 209, 201, .6), inset 0 0 10px rgba(79, 209, 201, .35);
+  border: 2px solid var(--teal); box-shadow: 0 0 14px rgba(var(--teal-rgb), .6), inset 0 0 10px rgba(var(--teal-rgb), .35);
   opacity: 0; animation: map-pulse 2.4s ease-out infinite;
 }
 .map-pulse i:nth-child(2) { animation-delay: .35s; border-color: var(--sky); }
@@ -828,7 +840,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
   margin: -101px 0 0 -24px; border-radius: 24px; color: inherit;
   transition: transform .35s cubic-bezier(.2, .7, .2, 1);
 }
-.map-pin svg { display: block; overflow: visible; filter: drop-shadow(0 0 16px rgba(79, 209, 201, .55)) drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
+.map-pin svg { display: block; overflow: visible; filter: drop-shadow(0 0 16px rgba(var(--teal-rgb), .55)) drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
 .t-shadow { fill: rgba(0, 0, 0, .4); transition: transform .35s cubic-bezier(.2, .7, .2, 1); transform-box: fill-box; transform-origin: center; }
 .t-body { fill: var(--white); stroke: var(--primary-dark); stroke-width: 2.5; }
 .t-glass { fill: var(--primary-soft); }
@@ -846,7 +858,7 @@ a.card { display: block; color: inherit; text-decoration: none; }
 
 /* Adresse als „Praxiskarte“ aus Milchglas, mit türkisem Kreuz */
 .map-card, .map-compass, .map-attrib {
-  background: rgba(10, 30, 51, .84); border: 1px solid var(--glass-line); color: var(--white);
+  background: rgba(var(--footer-rgb), .84); border: 1px solid var(--glass-line); color: var(--white);
   -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
   box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
 }
@@ -859,12 +871,12 @@ a.card { display: block; color: inherit; text-decoration: none; }
 .map-card-head strong { font-size: 1.05rem; letter-spacing: .01em; }
 .map-cross {
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
-  background: rgba(79, 209, 201, .16); box-shadow: inset 0 0 0 1px rgba(79, 209, 201, .45);
+  background: rgba(var(--teal-rgb), .16); box-shadow: inset 0 0 0 1px rgba(var(--teal-rgb), .45);
 }
 .map-cross svg { width: 16px; height: 16px; fill: var(--teal); }
 .map-card-body {
   padding: 0 18px 14px 58px; color: rgba(255, 255, 255, .8); line-height: 1.55;
-  background: linear-gradient(90deg, rgba(79, 209, 201, .5), transparent) no-repeat 58px 0 / 60% 1px; padding-top: 10px;
+  background: linear-gradient(90deg, rgba(var(--teal-rgb), .5), transparent) no-repeat 58px 0 / 60% 1px; padding-top: 10px;
 }
 [dir="rtl"] .map-card-body { padding: 10px 58px 14px 18px; background-position: calc(100% - 58px) 0; }
 .map-compass {

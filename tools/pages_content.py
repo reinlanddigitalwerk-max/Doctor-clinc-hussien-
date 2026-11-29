@@ -64,7 +64,7 @@ MAP = """
 
 def PAGES(page_hero):
     home = """    <section class="hero">
-      <!-- Hintergrund: Foto aus assets/photos/hero-arzt.jpg, weichgezeichnet (fehlt es, bleibt der helle Verlauf) -->
+      <!-- Hintergrund: echtes Praxisfoto aus assets/photos/hero-arzt.jpg, zur Textseite weichgezeichnet (fehlt es, bleibt der helle Verlauf) -->
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -214,7 +214,7 @@ def PAGES(page_hero):
           <figure><div class="photo" data-photo="praxis-empfang"></div>{{photo.reception|figcaption}}</figure>
           <figure><div class="photo" data-photo="praxis-wartebereich"></div>{{photo.waiting|figcaption}}</figure>
           <figure><div class="photo" data-photo="praxis-behandlungsraum"></div>{{photo.treatment|figcaption}}</figure>
-          <figure><div class="photo" data-photo="praxis-labor"></div>{{photo.lab|figcaption}}</figure>
+          <figure><div class="photo" data-photo="praxis-ultraschall"></div>{{photo.ultrasound|figcaption}}</figure>
         </div>
       </div>
     </section>
@@ -468,7 +468,7 @@ def PAGES(page_hero):
           {{page.contact|h1}}
           {{contact.pageLead|p.lead}}
         </div>
-        <div class="photo photo-wide" data-photo="kontakt-telefon" role="img" aria-label="Empfang der Praxis am Telefon" data-i18n-attr="aria-label:photo.contact"></div>
+        <div class="photo photo-wide" data-photo="kontakt-telefon" role="img" aria-label="Eingang der Praxis, Gustav-Mahler-Str. 1" data-i18n-attr="aria-label:photo.contact"></div>
       </div>
     </section>
 
