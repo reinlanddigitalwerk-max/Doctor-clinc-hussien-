@@ -71,12 +71,8 @@ window.PRAXIS = {
   // Praxisteam. "photo" = Dateiname in assets/photos/ (ohne Endung, .jpg).
   // role: doctor | lead | mfa | trainee | nurseM | nurseF | reception
   team: [
-    { name: "Wahbeh Mohammad Hussein", role: "doctor", photo: "team-mohammad-hussein", langs: ["de", "ar", "uk", "ro", "en"] },
-    // Praxisteam (echte Vornamen, ohne Fotos)
-    { name: "Lukas", role: "nurseM", langs: [] },
-    { name: "Sofia", role: "nurseF", langs: [] },
-    { name: "Sara", role: "reception", langs: [] },
-    { name: "Anna", role: "lead", langs: [] }
+    { name: "Wahbeh Mohammad Hussein", role: "doctor", photo: "team-mohammad-hussein", langs: ["de", "ar", "uk", "ro", "en"] }
+    // Weitere Teammitglieder hier eintragen, z. B. { name: "Vorname", role: "mfa", langs: [] } – dann erscheint der Abschnitt „Praxisteam“.
   ],
 
   // KI-erzeugte Fotos (Dateinamen ohne .jpg). Sie bekommen sichtbar den Hinweis „KI-generiertes Symbolbild“

@@ -492,6 +492,9 @@
   function renderTeam() {
     each(".js-team", function (grid) {
       grid.innerHTML = "";
+      var wrap = grid.closest(".js-team-wrap");
+      var staff = P.team.filter(function (m) { return m.role !== "doctor"; });
+      if (wrap) wrap.hidden = !staff.length; // ohne Teammitglieder kein leerer Abschnitt
       P.team.forEach(function (m) {
         if (m.role === "doctor") return; // Arzt hat einen eigenen Abschnitt
         // Ohne Foto: schlichte Karte mit Symbol; ohne Namen steht die Aufgabe als Überschrift.

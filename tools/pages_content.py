@@ -418,11 +418,13 @@ def PAGES(page_hero):
 
     <section class="section section-tint">
       <div class="container">
-        <header class="section-head">
-          {{team.staffTitle|h2}}
-          {{team.staffLead|p.lead}}
-        </header>
-        <div class="team-grid js-team"></div>
+        <div class="js-team-wrap" hidden>
+          <header class="section-head">
+            {{team.staffTitle|h2}}
+            {{team.staffLead|p.lead}}
+          </header>
+          <div class="team-grid js-team"></div>
+        </div>
         <a class="card team-jobs-card" href="karriere.html">
           [[icon:briefcase]]
           <div class="team-jobs-text">{{team.jobsT|h3}}{{team.jobsD|p}}</div>
