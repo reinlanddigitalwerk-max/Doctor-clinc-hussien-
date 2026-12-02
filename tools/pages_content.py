@@ -214,7 +214,6 @@ def PAGES(page_hero):
           <figure><div class="photo" data-photo="praxis-empfang"></div>{{photo.reception|figcaption}}</figure>
           <figure><div class="photo" data-photo="praxis-wartebereich"></div>{{photo.waiting|figcaption}}</figure>
           <figure><div class="photo" data-photo="praxis-behandlungsraum"></div>{{photo.treatment|figcaption}}</figure>
-          <figure><div class="photo" data-photo="praxis-ultraschall"></div>{{photo.ultrasound|figcaption}}</figure>
         </div>
       </div>
     </section>

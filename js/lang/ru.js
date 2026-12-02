@@ -195,7 +195,6 @@ window.I18N.ru = {
   "photo.waiting": "Зона ожидания",
   "photo.treatment": "Процедурный кабинет",
   "photo.lab": "Лаборатория",
-  "photo.ultrasound": "УЗИ",
   "photo.contact": "Вход в практику, Gustav-Mahler-Str. 1",
   "photo.ai": "Иллюстрация, созданная ИИ",
   "first.eyebrow": "Вы у нас впервые?",

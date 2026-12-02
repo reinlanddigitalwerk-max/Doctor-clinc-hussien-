@@ -195,7 +195,6 @@ window.I18N.tr = {
   "photo.waiting": "Bekleme alanı",
   "photo.treatment": "Muayene odası",
   "photo.lab": "Laboratuvar",
-  "photo.ultrasound": "Ultrason",
   "photo.contact": "Muayenehane girişi, Gustav-Mahler-Str. 1",
   "photo.ai": "Yapay zekâ ile oluşturulmuş temsili görsel",
   "first.eyebrow": "İlk kez mi geliyorsunuz?",

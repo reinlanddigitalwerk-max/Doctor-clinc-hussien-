@@ -195,7 +195,6 @@ window.I18N.uk = {
   "photo.waiting": "Зона очікування",
   "photo.treatment": "Кабінет огляду",
   "photo.lab": "Лабораторія",
-  "photo.ultrasound": "УЗД",
   "photo.contact": "Вхід до практики, Gustav-Mahler-Str. 1",
   "photo.ai": "Ілюстративне зображення, створене ШІ",
   "first.eyebrow": "Вперше у нас?",

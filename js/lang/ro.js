@@ -195,7 +195,6 @@ window.I18N.ro = {
   "photo.waiting": "Sala de așteptare",
   "photo.treatment": "Cabinet de consultații",
   "photo.lab": "Laborator",
-  "photo.ultrasound": "Ecografie",
   "photo.contact": "Intrarea cabinetului, Gustav-Mahler-Str. 1",
   "photo.ai": "Imagine simbolică generată cu IA",
   "first.eyebrow": "Sunteți nou la noi?",

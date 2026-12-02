@@ -195,7 +195,6 @@ window.I18N.ar = {
   "photo.waiting": "غرفة الانتظار",
   "photo.treatment": "غرفة الفحص",
   "photo.lab": "المختبر",
-  "photo.ultrasound": "التصوير بالأمواج فوق الصوتية (الإيكو)",
   "photo.contact": "مدخل العيادة، Gustav-Mahler-Str. 1",
   "photo.ai": "صورة رمزية مُنشأة بالذكاء الاصطناعي",
   "first.eyebrow": "جديد لدينا؟",

@@ -195,7 +195,6 @@ window.I18N.en = {
   "photo.waiting": "Waiting area",
   "photo.treatment": "Treatment room",
   "photo.lab": "Laboratory",
-  "photo.ultrasound": "Ultrasound",
   "photo.contact": "Practice entrance, Gustav-Mahler-Str. 1",
   "photo.ai": "AI-generated illustrative image",
   "first.eyebrow": "New here?",

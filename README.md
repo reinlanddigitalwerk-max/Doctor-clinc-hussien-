@@ -50,7 +50,6 @@ dezenten Platzhalter. Alle Fotos sind echte Aufnahmen aus der Praxis (November 2
 | `praxis-empfang.jpg` | Praxis → Räume | quer |
 | `praxis-wartebereich.jpg` | Praxis → Räume | quer |
 | `praxis-behandlungsraum.jpg` | Praxis → Räume | quer |
-| `praxis-ultraschall.jpg` | Praxis → Räume | quer |
 | `team-mohammad-hussein.jpg` | Team → Praxisinhaber | hoch |
 | `team-tamer-zagharna.jpg` | Team → angestellter Arzt | hoch |
 

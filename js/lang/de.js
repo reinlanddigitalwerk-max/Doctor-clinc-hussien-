@@ -195,7 +195,6 @@ window.I18N.de = {
   "photo.waiting": "Wartebereich",
   "photo.treatment": "Behandlungsraum",
   "photo.lab": "Labor",
-  "photo.ultrasound": "Ultraschall",
   "photo.contact": "Eingang der Praxis, Gustav-Mahler-Str. 1",
   "photo.ai": "KI-generiertes Symbolbild",
   "first.eyebrow": "Neu bei uns?",
