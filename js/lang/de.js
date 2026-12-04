@@ -1,7 +1,8 @@
 // Texte: de. Schlüssel siehe de.js.
 window.I18N = window.I18N || {};
 window.I18N.de = {
-  "meta.description": "Hausarztpraxis in Hilden Nord: hausärztliche Versorgung, Vorsorge, Impfungen und ärztliche Gutachten. Wir sprechen Deutsch, Arabisch, Ukrainisch, Rumänisch, Englisch, Türkisch und Russisch.",
+  "meta.description": "Hausarztpraxis von Wahbeh Mohammad Hussein in Hilden Nord: hausärztliche Versorgung, Vorsorge, Impfungen und ärztliche Gutachten. Wir sprechen Deutsch, Arabisch, Ukrainisch, Rumänisch, Englisch, Türkisch und Russisch.",
+  "meta.team": "Wahbeh Mohammad Hussein, Hausarzt und Inhaber der Hausarztpraxis Hilden Nord, und Tamer Zagharna, angestellter Arzt – Ärzteteam an der Gustav-Mahler-Str. 1 in Hilden.",
   "a11y.skip": "Zum Inhalt springen",
   "a11y.language": "Sprache wählen",
   "a11y.menu": "Menü",
@@ -112,11 +113,12 @@ window.I18N.de = {
   "map.privacy": "Mehr dazu in der Datenschutzerklärung",
   "footer.imprint": "Impressum",
   "footer.privacy": "Datenschutz",
-  "page.home": "Ihr Hausarzt in Hilden",
+  "page.home": "Wahbeh Mohammad Hussein, Ihr Hausarzt in Hilden",
   "page.practice": "Unsere Praxis",
   "page.services": "Leistungen",
   "page.expert": "Ärztliche Gutachten",
   "page.team": "Unser Team",
+  "title.team": "Wahbeh Mohammad Hussein & Ärzteteam",
   "page.hours": "Sprechzeiten",
   "page.contact": "Kontakt",
   "page.jobs": "Jobs & Karriere",

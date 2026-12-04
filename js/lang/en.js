@@ -1,7 +1,8 @@
 // Texte: en. Schlüssel siehe de.js.
 window.I18N = window.I18N || {};
 window.I18N.en = {
-  "meta.description": "Family doctor practice in Hilden Nord: primary care, check-ups, vaccinations and medical expert reports. We speak German, Arabic, Ukrainian, Romanian, English, Turkish and Russian.",
+  "meta.description": "Family doctor practice of Wahbeh Mohammad Hussein in Hilden Nord: primary care, check-ups, vaccinations and medical expert reports. We speak German, Arabic, Ukrainian, Romanian, English, Turkish and Russian.",
+  "meta.team": "Wahbeh Mohammad Hussein, family doctor and owner of Hausarztpraxis Hilden Nord, and Tamer Zagharna, employed physician – Gustav-Mahler-Str. 1, Hilden.",
   "a11y.skip": "Skip to content",
   "a11y.language": "Choose language",
   "a11y.menu": "Menu",
@@ -112,11 +113,12 @@ window.I18N.en = {
   "map.privacy": "More in our privacy policy",
   "footer.imprint": "Legal notice",
   "footer.privacy": "Privacy",
-  "page.home": "Your family doctor in Hilden",
+  "page.home": "Wahbeh Mohammad Hussein, your family doctor in Hilden",
   "page.practice": "Our practice",
   "page.services": "Services",
   "page.expert": "Medical expert reports",
   "page.team": "Our team",
+  "title.team": "Wahbeh Mohammad Hussein & medical team",
   "page.hours": "Opening hours",
   "page.contact": "Contact",
   "page.jobs": "Jobs & careers",

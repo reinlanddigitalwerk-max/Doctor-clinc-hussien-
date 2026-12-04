@@ -377,7 +377,7 @@ def PAGES(page_hero):
 
     <section class="section">
       <div class="container doctor-feature">
-        <div class="photo photo-portrait" data-photo="team-mohammad-hussein" data-alt="Mohammad Hussein"><span class="photo-initials">MH</span></div>
+        <div class="photo photo-portrait" data-photo="team-mohammad-hussein" data-alt="Wahbeh Mohammad Hussein, Hausarzt in Hilden"><span class="photo-initials">MH</span></div>
         <div>
           {{doctor.eyebrow|p.eyebrow}}
           {{doctor.name|h2}}
@@ -406,7 +406,7 @@ def PAGES(page_hero):
 
     <section class="section u-pt-0">
       <div class="container doctor-feature doctor-feature-second">
-        <div class="photo photo-portrait" data-photo="team-tamer-zagharna" data-alt="Tamer Zagharna"><span class="photo-initials">TZ</span></div>
+        <div class="photo photo-portrait" data-photo="team-tamer-zagharna" data-alt="Tamer Zagharna, angestellter Arzt"><span class="photo-initials">TZ</span></div>
         <div>
           {{doctor2.eyebrow|p.eyebrow}}
           {{doctor2.name|h2}}
@@ -567,7 +567,7 @@ def PAGES(page_hero):
         ("praxis.html", "praxis", "page.practice", praxis),
         ("leistungen.html", "leistungen", "page.services", leistungen),
         ("gutachten.html", "gutachten", "page.expert", gutachten),
-        ("team.html", "team", "page.team", team),
+        ("team.html", "team", "title.team", team),
         ("sprechzeiten.html", "sprechzeiten", "page.hours", sprechzeiten),
         ("kontakt.html", "kontakt", "page.contact", kontakt),
         ("karriere.html", "karriere", "page.jobs", karriere),

@@ -1,7 +1,8 @@
 // Texte: tr. Schlüssel siehe de.js.
 window.I18N = window.I18N || {};
 window.I18N.tr = {
-  "meta.description": "Hilden Nord'da aile hekimliği muayenehanesi: birinci basamak sağlık hizmeti, check-up, aşılar ve tıbbi bilirkişi raporları. Almanca, Arapça, Ukraynaca, Rumence, İngilizce, Türkçe ve Rusça konuşuyoruz.",
+  "meta.description": "Wahbeh Mohammad Hussein'in Hilden Nord'daki aile hekimliği muayenehanesi: birinci basamak sağlık hizmeti, check-up, aşılar ve tıbbi bilirkişi raporları. Almanca, Arapça, Ukraynaca, Rumence, İngilizce, Türkçe ve Rusça konuşuyoruz.",
+  "meta.team": "Hausarztpraxis Hilden Nord sahibi aile hekimi Wahbeh Mohammad Hussein ve kadrolu hekim Tamer Zagharna – Gustav-Mahler-Str. 1, Hilden.",
   "a11y.skip": "İçeriğe geç",
   "a11y.language": "Dil seçin",
   "a11y.menu": "Menü",
@@ -112,11 +113,12 @@ window.I18N.tr = {
   "map.privacy": "Ayrıntılar gizlilik politikasında",
   "footer.imprint": "Künye",
   "footer.privacy": "Gizlilik",
-  "page.home": "Hilden'deki aile hekiminiz",
+  "page.home": "Wahbeh Mohammad Hussein, Hilden'deki aile hekiminiz",
   "page.practice": "Muayenehanemiz",
   "page.services": "Hizmetler",
   "page.expert": "Tıbbi bilirkişi raporları",
   "page.team": "Ekibimiz",
+  "title.team": "Wahbeh Mohammad Hussein ve hekim ekibi",
   "page.hours": "Muayene saatleri",
   "page.contact": "İletişim",
   "page.jobs": "İş & kariyer",

@@ -93,8 +93,31 @@ def jsonld():
         "isAcceptingNewPatients": True,
         "availableLanguage": ["German", "Arabic", "Ukrainian", "Romanian", "English", "Turkish", "Russian"],
         "areaServed": "Hilden",
-        "employee": [{"@type": "Person", "name": P["doctor"], "jobTitle": "Hausarzt · Internistische Diagnostik"},
-                     {"@type": "Person", "name": "Tamer Zagharna", "jobTitle": "Angestellter Arzt"}],
+        "founder": {"@id": SITE + "/team.html#wahbeh-mohammad-hussein"},
+        "employee": [{"@id": SITE + "/team.html#wahbeh-mohammad-hussein"}, {"@id": SITE + "/team.html#tamer-zagharna"}],
+    }
+    # Ärzte als eigene Personen, damit eine Suche nach dem Namen zur Praxis führt
+    owner = {
+        "@type": "Person",
+        "@id": SITE + "/team.html#wahbeh-mohammad-hussein",
+        "name": P["doctor"],
+        "alternateName": ["Wahbeh Hussein", "Mohammad Hussein", "Hussein Wahbeh", "Hausarzt Hussein Hilden", "وهبة محمد حسين"],
+        "jobTitle": "Hausarzt · Internistische Diagnostik",
+        "description": "Hausarzt und Inhaber der Hausarztpraxis Hilden Nord in Hilden.",
+        "image": SITE + "/assets/photos/team-mohammad-hussein.jpg",
+        "url": SITE + "/team.html",
+        "worksFor": {"@id": SITE + "/#praxis"},
+        "workLocation": {"@id": SITE + "/#praxis"},
+        "knowsLanguage": ["de", "ar", "uk", "ro", "en", "tr", "ru"],
+    }
+    colleague = {
+        "@type": "Person",
+        "@id": SITE + "/team.html#tamer-zagharna",
+        "name": "Tamer Zagharna",
+        "jobTitle": "Angestellter Arzt",
+        "image": SITE + "/assets/photos/team-tamer-zagharna.jpg",
+        "url": SITE + "/team.html",
+        "worksFor": {"@id": SITE + "/#praxis"},
     }
     if P.get("bookingUrl"):
         data["potentialAction"] = {"@type": "ReserveAction", "name": "Termin buchen", "target": P["bookingUrl"]}
@@ -104,14 +127,14 @@ def jsonld():
         "@type": "WebSite",
         "@id": SITE + "/#website",
         "name": P["name"],
-        "alternateName": ["Hausarzt Hilden Nord", "Hausarztpraxis Hilden", "Praxis " + P["doctor"]],
+        "alternateName": ["Hausarzt Hilden Nord", "Hausarztpraxis Hilden", "Praxis " + P["doctor"], "Hausarztpraxis " + P["doctor"]],
         "url": SITE + "/",
         "inLanguage": ["de", "ar", "uk", "ro", "en", "tr", "ru"],
         "publisher": {"@id": SITE + "/#praxis"},
     }
     data.pop("@context")
     site.pop("@context")
-    graph = {"@context": "https://schema.org", "@graph": [site, data]}
+    graph = {"@context": "https://schema.org", "@graph": [site, data, owner, colleague]}
     return '\n  <script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False) + "</script>"
 
 SKELETON = """<!doctype html>
@@ -122,7 +145,7 @@ SKELETON = """<!doctype html>
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title_full}</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="{description}">
+  <meta name="description" data-i18n-attr="content:{desc_key}" content="{description}">
   <meta name="theme-color" content="#2F5F48">{robots}
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="website">
@@ -169,15 +192,17 @@ def page_hero(title_key, lead_key, crumb_key, extra=""):
     </section>"""
 
 def write(filename, page, title_key, body, robots=False):
+    desc_key = "meta.team" if filename == "team.html" else "meta.description"
     html = SKELETON.format(
         title_full=(("Hausarztpraxis Hilden Nord – " + escape(DE[title_key])) if filename == "index.html"
                     else (escape(DE[title_key]) if title_key else page.capitalize()) + " – Hausarztpraxis Hilden Nord"),
-        description=escape(DE["meta.description"]),
+        description=escape(DE[desc_key]),
+        desc_key=desc_key,
         robots='\n  <meta name="robots" content="noindex">' if robots else "",
         csp=CSP,
         site=SITE,
         url=SITE + "/" + ("" if filename == "index.html" else filename),
-        jsonld=jsonld() if filename == "index.html" else "",
+        jsonld=jsonld() if filename in ("index.html", "team.html") else "",
         page=page,
         data_title=f' data-title="{title_key}"' if title_key else "",
         body=fill(body).rstrip(),

@@ -1,7 +1,8 @@
 // Texte: ro. Schlüssel siehe de.js.
 window.I18N = window.I18N || {};
 window.I18N.ro = {
-  "meta.description": "Medic de familie în Hilden Nord: îngrijire medicală primară, controale preventive, vaccinări și expertize medicale. Vorbim germană, arabă, ucraineană, română, engleză, turcă și rusă.",
+  "meta.description": "Wahbeh Mohammad Hussein, medic de familie în Hilden Nord: îngrijire medicală primară, controale preventive, vaccinări și expertize medicale. Vorbim germană, arabă, ucraineană, română, engleză, turcă și rusă.",
+  "meta.team": "Wahbeh Mohammad Hussein, medic de familie și titularul cabinetului Hausarztpraxis Hilden Nord, și Tamer Zagharna, medic angajat – Gustav-Mahler-Str. 1, Hilden.",
   "a11y.skip": "Salt la conținut",
   "a11y.language": "Alegeți limba",
   "a11y.menu": "Meniu",
@@ -112,11 +113,12 @@ window.I18N.ro = {
   "map.privacy": "Mai multe în politica de confidențialitate",
   "footer.imprint": "Date legale",
   "footer.privacy": "Protecția datelor",
-  "page.home": "Medicul dvs. de familie în Hilden",
+  "page.home": "Wahbeh Mohammad Hussein, medicul dvs. de familie în Hilden",
   "page.practice": "Cabinetul nostru",
   "page.services": "Servicii",
   "page.expert": "Expertize medicale",
   "page.team": "Echipa noastră",
+  "title.team": "Wahbeh Mohammad Hussein și echipa medicală",
   "page.hours": "Program",
   "page.contact": "Contact",
   "page.jobs": "Cariere",
